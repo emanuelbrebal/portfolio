@@ -4,8 +4,8 @@ import radarVideo from "./assets/media/radar-mensal.mp4";
 import radarPoster from "./assets/media/radar-mensal-poster.jpg";
 import cravei1366 from "./assets/media/cravei-1366.webp";
 import cravei760 from "./assets/media/cravei-760.webp";
-import comunidade1366 from "./assets/media/comunidade-1366.webp";
-import comunidade760 from "./assets/media/comunidade-760.webp";
+import avisaVideo from "./assets/media/avisa-ai.mp4";
+import avisaPoster from "./assets/media/avisa-ai-poster.jpg";
 import type { ReactNode } from "react";
 import { MessageFlow, RaceProof, SourceRule } from "./proofs";
 import { Shot, Video } from "./media";
@@ -59,7 +59,7 @@ export const FEATURED: Project[] = [
       ["Deadlock", "locks sempre na mesma ordem"],
     ],
     stack: "Laravel 12, Inertia, React 19, PostgreSQL",
-    repo: gh("acao-entre-amigos-laravel", "docs/readme-cravei"),
+    repo: gh("cravei-laravel"),
     proof: <RaceProof />,
     media: <Shot small={cravei760} large={cravei1366} alt="Grade de números de uma rifa no Cravei!, com números livres, vendidos e escolhidos" />,
   },
@@ -75,13 +75,13 @@ export const FEATURED: Project[] = [
       ["Saída de LLM", "validada contra um schema"],
     ],
     stack: "Laravel 13, Inertia, React 19, PostgreSQL",
-    repo: gh("monthly-radar"),
+    // Repositório privado. Quando for público: repo: gh("monthly-radar")
     proof: <SourceRule />,
     media: <Video src={radarVideo} poster={radarPoster} label="uso do Radar Mensal" caption="Concursos fictícios." kind="browser" w={1280} h={800} />,
   },
   {
-    id: "comunidade",
-    name: "ComunidadeAlerta",
+    id: "avisa-ai",
+    name: "Avisa Aí",
     short: "Avisos de condomínio",
     problem: "Esconder o nome só na tela não é anonimato",
     text: "Em aviso anônimo, o servidor só envia o nome do autor ao síndico. Um teste verifica isso.",
@@ -90,8 +90,8 @@ export const FEATURED: Project[] = [
       ["Minimização de dados", "cadastro pede só o necessário"],
     ],
     stack: "Laravel 12, Inertia, Vue 3, PostgreSQL",
-    repo: gh("community-safety-tool", "fix/redirect-perfil-morador"),
-    media: <Shot small={comunidade760} large={comunidade1366} alt="Painel do síndico no ComunidadeAlerta, com avisos abertos e fila de moderação" />,
+    repo: gh("community-safety-tool"),
+    media: <Video src={avisaVideo} poster={avisaPoster} label="uso do Avisa Aí" caption="Morador publica sem nome; síndico aprova." kind="browser" w={1280} h={800} />,
   },
 ];
 

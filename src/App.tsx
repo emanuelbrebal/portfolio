@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import photo from "./assets/media/emanuel.webp";
 import { CONTACT_EMAIL, CV_URL } from "./contact";
 import { FEATURED, MAIN, MORE, type Project } from "./projects";
 import "./styles.css";
@@ -20,6 +21,7 @@ function Links({ project: x }: { project: Project }) {
     <p className="links">
       {x.demo && <Out className="btn btn-ink" href={x.demo}>Abrir demonstração<span className="sr-only"> do {x.name}</span></Out>}
       {x.repo && <Out className="btn" href={x.repo}>Ver código<span className="sr-only"> do {x.name}</span></Out>}
+      {!x.repo && <span className="private">Código privado</span>}
     </p>
   );
 }
@@ -65,7 +67,7 @@ export function App() {
     <>
       <a className="skip" href="#projetos">Ir para o conteúdo</a>
       <header className="nav">
-        <a className="nav-logo" href="#topo" aria-label="EB, início">EB</a>
+        <a className="nav-logo" href="#topo" aria-label="Emanuel Brebal, início"><img src={photo} width={44} height={44} alt="" /></a>
         <nav aria-label="Principal">
           <a href="#projetos">Projetos</a>
           <a href="#trajetoria">Trajetória</a>
