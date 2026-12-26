@@ -28,6 +28,8 @@ export interface Project {
   /** Conceitos estudados. */
   tags: string[];
   stack: string;
+  /** Ainda em desenvolvimento. */
+  wip?: boolean;
   repo?: string;
   /** Endereço do app no ar. Preenchido, aparece "Abrir demonstração". */
   demo?: string;
@@ -40,6 +42,7 @@ const gh = (repo: string, branch?: string) => `https://github.com/emanuelbrebal/
 
 export const MAIN: Project = {
   id: "oncomente",
+  wip: true,
   name: "OncoMente",
   short: "Guia de bolso do paciente oncológico",
   kind: "Meu TCC",
@@ -47,7 +50,7 @@ export const MAIN: Project = {
   about: "Reúne autocuidado, direitos do paciente, saúde mental, agenda do tratamento, diário e um mascote de IA para conversar.",
   before: "O paciente pode estar em crise quando escreve para a IA.",
   solution: "Antes da IA, um filtro procura palavras de alerta, como “falta de ar”, e mostra os contatos do CVV e do SAMU.",
-  result: "Na emergência, a mensagem nem chega à IA. O projeto tem app, painel web e API com mais de 70 endpoints.",
+  result: "Com palavra de alerta, a mensagem não chega à IA. O filtro não reconhece frases fora da lista. O projeto tem app, painel web e API com mais de 70 endpoints.",
   tags: ["filtro de emergência", "validação de resposta", "consentimento"],
   stack: "React Native, NestJS, React, Prisma, PostgreSQL",
   repo: gh("cancer-health-care-app"),
@@ -78,7 +81,7 @@ export const FEATURED: Project[] = [
     short: "Editais e inscrições de concursos",
     kind: "Projeto de uso próprio",
     title: "App para acompanhar editais e inscrições de concursos",
-    about: "Busca concursos de TI no PCI Concursos e em página oficial, com web scraping, e põe inscrição e prova num calendário.",
+    about: "Reúne inscrição e prova de concursos de TI num calendário. Busca por web scraping e, se ativada, com IA, que informa a fonte de cada dado.",
     before: "Cada fonte pode informar uma data diferente para a mesma prova.",
     solution: "Fonte oficial vale mais que site agregador, e cada dado guarda de onde veio. Se uma fonte cai, a busca continua.",
     result: "Site agregador não sobrescreve data oficial. São mais de 250 testes.",
@@ -90,11 +93,12 @@ export const FEATURED: Project[] = [
   },
   {
     id: "avisa-ai",
+  wip: true,
     name: "Avisa Aí",
     short: "Ocorrências em condomínios",
     kind: "Projeto acadêmico, em reformulação",
     title: "App de ocorrências para condomínios e comunidades",
-    about: "O morador avisa de um vazamento, barulho ou problema de segurança, com ou sem o nome. O síndico ou 3 vizinhos aprovam.",
+    about: "O morador avisa de um vazamento, barulho ou problema de segurança, com ou sem o nome. O aviso só aparece para todos depois que o síndico ou 3 vizinhos aprovam.",
     before: "Um aviso anônimo não pode revelar o autor aos vizinhos.",
     solution: "No aviso anônimo, o nome só sai do servidor para o síndico. Esconder apenas na tela não bastaria.",
     result: "Um teste confere que o nome não chega ao navegador dos vizinhos.",
