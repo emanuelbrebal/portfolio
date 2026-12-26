@@ -7,7 +7,7 @@ import cravei760 from "./assets/media/cravei-760.webp";
 import avisaVideo from "./assets/media/avisa-ai.mp4";
 import avisaPoster from "./assets/media/avisa-ai-poster.jpg";
 import type { ReactNode } from "react";
-import { MessageFlow, RaceProof, SourceRule } from "./proofs";
+import { RaceProof, SourceRule } from "./proofs";
 import { t } from "./lang";
 import { Shot, Video } from "./media";
 
@@ -55,7 +55,6 @@ export const MAIN: Project = {
   tags: [t("filtro de emergência", "emergency filter"), t("validação de resposta", "output validation"), t("consentimento", "consent")],
   stack: "React Native, NestJS, React, Prisma, PostgreSQL",
   repo: gh("cancer-health-care-app"),
-  proof: <MessageFlow />,
   media: <Video src={oncoVideo} poster={oncoPoster} label={t("uso do OncoMente", "using OncoMente")} caption={t("Demonstração da interface, com a API desligada.", "Interface demo, API not connected.")} kind="phone" w={390} h={844} />,
 };
 

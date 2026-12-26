@@ -122,6 +122,8 @@ const PATH = [
 
 /** Só o que existe no código. RAG fica fora até haver um projeto com RAG. */
 const AI = [
+  { what: "Spec-driven development", how: t("Escrevo o PRD, divido em tarefas e só então gero o código, que passa por testes e revisão.", "I write the PRD, split it into tasks and only then generate code, which goes through tests and review."), where: "OncoMente, THEP" },
+  { what: t("Skills próprias", "Custom skills"), how: t("Criei a /aprimorar, que transforma um pedido solto em prompt com contexto, tarefa e critérios de aceite, e a /pressao\u2060-\u2060tecnica, que testa uma decisão com quatro revisores.", "I created /aprimorar, which turns a rough request into a prompt with context, task and acceptance criteria, and /pressao\u2060-\u2060tecnica, which challenges a decision with four reviewers."), where: "Claude Code" },
   { what: t("Orquestração de agentes", "Agent orchestration"), how: t("Um agente planeja, outros implementam, e revisores de segurança e testes conferem antes da entrega.", "One agent plans, others build, and security and QA reviewers check the work before delivery."), where: "Claude Code, MCP" },
   { what: "Guardrails", how: t("Um validador barra respostas com dose de remédio ou promessa de cura antes de chegarem ao paciente.", "A validator blocks replies with drug dosages or promises of a cure before they reach the patient."), where: "OncoMente" },
   { what: "Prompt injection", how: t("Um script com 5 personas testa o mascote. Uma tenta extrair as instruções internas.", "A script with 5 personas tests the mascot. One tries to extract its system prompt."), where: "OncoMente" },
@@ -129,11 +131,15 @@ const AI = [
 ];
 
 const TECH = [
-  { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React Native, NestJS, Vue 3, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub Actions" },
+  { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React\u00a0Native, NestJS, Vue\u00a03, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub\u00a0Actions" },
   { k: t("Também conheço", "Also familiar with"), v: "Python, MySQL, Redis, Figma" },
   { k: t("Estudando", "Learning"), v: "Java" },
-  { k: t("Formação", "Education"), v: t("Sistemas de Informação, CESMAC, 2023–2027 (previsto). Técnico em Informática para Internet, IFAL, 2018–2022.", "B.S. in Information Systems, CESMAC, 2023–2027 (expected). Technical degree in Web Development, IFAL, 2018–2022.") },
   { k: t("Idiomas", "Languages"), v: t("Português nativo, inglês B2 certificado", "Native Portuguese, certified B2 English") },
+];
+
+const EDUCATION = [
+  { when: "2023–2027", what: t("Sistemas de Informação", "B.S. in Information Systems"), where: t("CESMAC, conclusão prevista para 2027", "CESMAC, expected 2027") },
+  { when: "2018–2022", what: t("Técnico em Informática para Internet", "Technical degree in Web Development"), where: t("IFAL, Instituto Federal de Alagoas", "IFAL, Federal Institute of Alagoas") },
 ];
 
 const AVAILABLE = t("Disponível para vagas remotas, no Brasil e no exterior.", "Open to remote roles, in Brazil and abroad.");
@@ -201,13 +207,12 @@ export function App() {
         </section>
 
         <div id="projetos">
-          <article id={MAIN.id} className="case case-main">
+          <article id={MAIN.id} className="case case-main case-solo">
             <div className="case-top">
               <Head project={MAIN} />
               <Story project={MAIN} />
             </div>
             <div className="case-show">
-              {MAIN.proof}
               {MAIN.media}
             </div>
           </article>
@@ -256,7 +261,7 @@ export function App() {
         </div>
 
         <section className="path" aria-labelledby="tec-t">
-          <h2 id="tec-t">{t("Tecnologias e formação", "Skills and education")}</h2>
+          <h2 id="tec-t">{t("Tecnologias", "Skills")}</h2>
           <dl className="facts">
             {TECH.map((x) => (
               <div key={x.k}>
@@ -265,6 +270,19 @@ export function App() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="path" aria-labelledby="formacao-t">
+          <h2 id="formacao-t">{t("Formação", "Education")}</h2>
+          <ol className="edu">
+            {EDUCATION.map((x) => (
+              <li key={x.what}>
+                <time>{x.when}</time>
+                <h3>{x.what}</h3>
+                <p>{x.where}</p>
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
 
