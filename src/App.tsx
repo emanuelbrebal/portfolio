@@ -29,8 +29,9 @@ function Links({ project: x }: { project: Project }) {
 function Head({ project: x }: { project: Project }) {
   return (
     <header className="case-head">
-      <p className="case-name"><strong>{x.name}</strong> {x.short}</p>
+      <p className="case-name"><strong>{x.name}</strong> {x.kind}</p>
       <h2>{x.title}</h2>
+      <p className="about">{x.about}</p>
       <ul className="tags" aria-label="Conceitos estudados">
         {x.tags.map((t) => <li key={t}>{t}</li>)}
       </ul>
@@ -40,10 +41,30 @@ function Head({ project: x }: { project: Project }) {
   );
 }
 
+/** Índice de projetos no formato da saída do Pest. */
+function Tests() {
+  const all = [MAIN, ...FEATURED];
+  return (
+    <nav className="tests" aria-label="Projetos em destaque">
+      <p className="tests-cmd" aria-hidden="true">pest --filter=Emanuel</p>
+      <p className="tests-head"><mark>PASS</mark> Projetos</p>
+      <ul>
+        {all.map((x) => (
+          <li key={x.id}>
+            <a href={`#${x.id}`}><strong>{x.name}</strong> <span>{x.short}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p className="tests-head"><mark className="is-todo">TODO</mark> Java, em estudo</p>
+      <p className="tests-sum" aria-hidden="true">Tests: {all.length} passed, 1 todo</p>
+    </nav>
+  );
+}
+
 function Story({ project: x }: { project: Project }) {
   return (
     <dl className="story">
-      <div><dt>Problema</dt><dd>{x.before}</dd></div>
+      <div><dt>Desafio técnico</dt><dd>{x.before}</dd></div>
       <div><dt>Solução</dt><dd>{x.solution}</dd></div>
       <div><dt>Resultado</dt><dd>{x.result}</dd></div>
     </dl>
@@ -77,6 +98,16 @@ const PATH = [
   { when: "2018–2022", what: "Técnico em Informática para Internet, IFAL", text: "" },
 ];
 
+/** Só o que existe no código. RAG fica fora até haver um projeto com RAG. */
+const AI = [
+  { what: "Guardrails", how: "Resposta com dose de remédio ou promessa de cura é barrada antes de chegar ao paciente.", where: "OncoMente" },
+  { what: "Prompt injection", how: "O contexto de saúde é montado no servidor. O que o app envia nesse campo é ignorado.", where: "OncoMente" },
+  { what: "Few-shot prompting", how: "Exemplos de resposta no prompt definem o tom e o tamanho.", where: "OncoMente" },
+  { what: "Saída estruturada", how: "O modelo responde em JSON validado. Se errar, recebe o erro e tenta mais uma vez.", where: "Radar Mensal" },
+  { what: "Tool use", how: "O modelo pesquisa na web e informa a fonte de cada dado.", where: "Radar Mensal" },
+  { what: "MCP, skills e subagentes", how: "Uso no Claude Code, com skills e agentes que montei para planejar e revisar.", where: "Meu dia a dia" },
+];
+
 const TECH = [
   { k: "Uso nos projetos", v: "PHP, Laravel, TypeScript, React, React Native, NestJS, Vue 3, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub Actions" },
   { k: "Também conheço", v: "Python, MySQL, Redis, Figma" },
@@ -102,27 +133,18 @@ export function App() {
         <section className="hero" aria-labelledby="nome">
           <div className="hero-main">
             <h1 id="nome">Emanuel Brebal</h1>
-            <p className="hero-role">Desenvolvedor full-stack com Laravel, React e TypeScript.</p>
-            <p className="hero-meta">18 meses de estágio na SEPLAG-AL. Inglês B2.</p>
+            <div>
+            <p className="hero-role">Sou desenvolvedor full-stack. Crio sistemas web com Laravel, React e TypeScript, do banco de dados à tela.</p>
+            <p className="hero-meta">Também integro IA, com limites claros do que ela pode responder. Fiz 18 meses de estágio na SEPLAG-AL, passei pela THEP como júnior e concluo Sistemas de Informação em 2027.</p>
             <p className="links">
               {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>Enviar e-mail</a>}
               <a className="btn" href={CV_URL} download>Baixar currículo</a>
             </p>
-            <p className="hero-avail">Disponível para vaga remota, de estágio ou júnior.</p>
+            <p className="hero-avail">Disponível para vaga remota, de estágio ou júnior. Inglês B2.</p>
+            </div>
           </div>
 
-          <nav className="index" aria-label="Projetos em destaque">
-            <ul>
-              {[MAIN, ...FEATURED].map((x) => (
-                <li key={x.id}>
-                  <a href={`#${x.id}`}>
-                    <strong>{x.name}</strong>
-                    <span>{x.short}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Tests />
         </section>
 
         <div id="projetos">
@@ -151,6 +173,19 @@ export function App() {
               </article>
             ))}
           </div>
+
+          <section className="ai" aria-labelledby="ia-t">
+            <h2 id="ia-t">IA que já usei nos projetos</h2>
+            <ul>
+              {AI.map((x) => (
+                <li key={x.what}>
+                  <h3>{x.what}</h3>
+                  <p>{x.how}</p>
+                  <span>{x.where}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="more" aria-labelledby="mais-t">
             <h2 id="mais-t">Em andamento</h2>

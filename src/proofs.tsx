@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const STEPS = [
   { t: "Monta o contexto", d: "Dado de saúde só com consentimento." },
-  { t: "Filtra emergência", d: "Antes da IA, em código comum." },
+  { t: "Filtra emergência", d: "Lista de palavras de alerta, antes da IA." },
   { t: "IA responde", d: "Perfil sem nome, e-mail ou telefone." },
   { t: "Valida a resposta", d: "Se reprovar, vai uma resposta padrão." },
 ];
@@ -12,6 +12,7 @@ export function MessageFlow() {
   const [urgent, setUrgent] = useState(true);
   return (
     <div className="flow">
+      <h3>O que acontece quando o paciente escreve</h3>
       <div className="flow-pick" role="group" aria-label="Tipo de mensagem">
         <button type="button" aria-pressed={urgent} onClick={() => setUrgent(true)}>Emergência</button>
         <button type="button" aria-pressed={!urgent} onClick={() => setUrgent(false)}>Mensagem comum</button>
@@ -42,12 +43,13 @@ export function MessageFlow() {
 export function RaceProof() {
   return (
     <div className="proof">
+      <h3>A trava, no código da compra</h3>
       <pre tabIndex={0} aria-label="Trecho de ComprarNumeros.php"><code>{`Numero::query()
-    ->where('id_rifa', $rifa->id)
-    ->whereIn('descricao', $numeros)
-    ->orderBy('descricao')
-    `}<mark>{`->lockForUpdate()`}</mark>{`
-    ->get();`}</code></pre>
+  ->where('id_rifa', $rifa->id)
+  ->whereIn('descricao', $numeros)
+  ->orderBy('descricao')
+  `}<mark>{`->lockForUpdate()`}</mark>{`
+  ->get();`}</code></pre>
       <div className="race">
         <ol aria-hidden="true">
           {Array.from({ length: 8 }, (_, i) => (
@@ -74,7 +76,7 @@ export function SourceRule() {
           <tr><td>1</td><td>IA sem fonte oficial</td></tr>
         </tbody>
       </table>
-      <p>No empate, vale a data mais nova.</p>
+      <p>No empate, vale a fonte publicada por último.</p>
     </div>
   );
 }
