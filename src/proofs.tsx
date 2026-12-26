@@ -54,7 +54,6 @@ export function RaceProof() {
             <li key={i} className={i === 0 ? "is-win" : ""}>{i === 0 ? "vendeu" : "recusado"}</li>
           ))}
         </ol>
-        <p>No teste, 8 processos disputam um número: 1 compra, 7 são recusados.</p>
       </div>
     </div>
   );

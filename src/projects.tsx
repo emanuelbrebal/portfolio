@@ -15,11 +15,14 @@ export interface Project {
   name: string;
   /** O que é, em uma linha: aparece no índice e ao lado do nome. */
   short: string;
-  /** Título da seção: o problema, não o nome. */
-  problem: string;
-  text: string;
-  /** Conceitos estudados: [tema, como foi resolvido]. Só o que existe no código do projeto. */
-  topics: [string, string][];
+  /** Título do case: a situação, não o nome. */
+  title: string;
+  /** O caso em três linhas. Só o que existe no código do projeto. */
+  before: string;
+  solution: string;
+  result: string;
+  /** Conceitos estudados. */
+  tags: string[];
   stack: string;
   repo?: string;
   /** Endereço do app no ar. Preenchido, aparece "Abrir demonstração". */
@@ -35,12 +38,11 @@ export const MAIN: Project = {
   id: "oncomente",
   name: "OncoMente",
   short: "Meu TCC: app com IA para pacientes oncológicos",
-  problem: "Paciente em crise não pode depender de IA",
-  text: "Fiz o levantamento com os clientes, a arquitetura, o app, o painel web e a API, com mais de 70 endpoints.",
-  topics: [
-    ["Prompt injection", "contexto de saúde montado só no servidor"],
-    ["Controle de acesso", "por papel e por consentimento"],
-  ],
+  title: "Paciente em crise não pode depender de IA",
+  before: "O paciente pode estar em crise quando escreve para a IA do app.",
+  solution: "Um filtro em código comum roda antes do modelo. O contexto de saúde é montado só no servidor.",
+  result: "API com mais de 70 endpoints, app e painel web, feitos do levantamento com os clientes ao código.",
+  tags: ["prompt injection", "controle de acesso", "consentimento"],
   stack: "React Native, NestJS, React, Prisma, PostgreSQL",
   repo: gh("cancer-health-care-app"),
   proof: <MessageFlow />,
@@ -52,12 +54,11 @@ export const FEATURED: Project[] = [
     id: "cravei",
     name: "Cravei!",
     short: "Rifa digital",
-    problem: "Dois cliques no mesmo número ao mesmo tempo",
-    text: "Meu primeiro projeto full-stack vendia o número duas vezes. Reescrevi a compra.",
-    topics: [
-      ["Race condition", "lock de linha dentro da transação"],
-      ["Deadlock", "locks sempre na mesma ordem"],
-    ],
+    title: "Dois cliques no mesmo número ao mesmo tempo",
+    before: "Meu primeiro projeto full-stack vendia o mesmo número duas vezes.",
+    solution: "Lock de linha dentro da transação, sempre na mesma ordem.",
+    result: "No teste, 8 processos disputam um número: 1 compra, 7 são recusados.",
+    tags: ["race condition", "deadlock", "teste de concorrência"],
     stack: "Laravel 12, Inertia, React 19, PostgreSQL",
     repo: gh("cravei-laravel"),
     proof: <RaceProof />,
@@ -67,13 +68,11 @@ export const FEATURED: Project[] = [
     id: "radar",
     name: "Radar Mensal",
     short: "Calendário de concursos de TI",
-    problem: "Cada site dá uma data para a mesma prova",
-    text: "Reúne as fontes e guarda a origem de cada dado. São mais de 250 testes.",
-    topics: [
-      ["Deduplicação", "hash do conteúdo de cada anúncio"],
-      ["Tolerância a falhas", "se uma fonte cai, as outras seguem"],
-      ["Saída de LLM", "validada contra um schema"],
-    ],
+    title: "Cada site dá uma data para a mesma prova",
+    before: "Edital, site agregador e IA discordam sobre o mesmo concurso.",
+    solution: "Cada fonte tem um peso, e o app guarda a origem de cada dado. Se uma cai, as outras seguem.",
+    result: "Um calendário só, com mais de 250 testes.",
+    tags: ["deduplicação", "tolerância a falhas", "validação de LLM"],
     stack: "Laravel 13, Inertia, React 19, PostgreSQL",
     // Repositório privado. Quando for público: repo: gh("monthly-radar")
     proof: <SourceRule />,
@@ -83,12 +82,11 @@ export const FEATURED: Project[] = [
     id: "avisa-ai",
     name: "Avisa Aí",
     short: "Avisos de condomínio",
-    problem: "Esconder o nome só na tela não é anonimato",
-    text: "Em aviso anônimo, o servidor só envia o nome do autor ao síndico. Um teste verifica isso.",
-    topics: [
-      ["Autorização", "policies por papel e comunidade"],
-      ["Minimização de dados", "cadastro pede só o necessário"],
-    ],
+    title: "Esconder o nome só na tela não é anonimato",
+    before: "Se o nome chega ao navegador, qualquer vizinho consegue ver.",
+    solution: "O servidor só envia o autor ao síndico, e o cadastro pede só o necessário.",
+    result: "Um teste confere que o nome não vai para os vizinhos.",
+    tags: ["autorização", "anonimato", "minimização de dados"],
     stack: "Laravel 12, Inertia, Vue 3, PostgreSQL",
     repo: gh("community-safety-tool"),
     media: <Video src={avisaVideo} poster={avisaPoster} label="uso do Avisa Aí" caption="Morador publica sem nome; síndico aprova." kind="browser" w={1280} h={800} />,
