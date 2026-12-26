@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import photo from "./assets/media/emanuel.webp";
-import { CONTACT_EMAIL, CV_URL } from "./contact";
+import { CONTACT_EMAIL, CV_NAME, CV_URL } from "./contact";
+import { EN, t } from "./lang";
 import { FEATURED, MAIN, MORE, type Project } from "./projects";
 import "./styles.css";
 
@@ -11,7 +11,7 @@ function Out({ href, children, className }: { href: string; children: ReactNode;
   return (
     <a className={className} href={href} rel="noopener noreferrer" target="_blank">
       {children}
-      <span className="sr-only"> (abre em nova aba)</span>
+      <span className="sr-only"> {t("(abre em nova aba)", "(opens in a new tab)")}</span>
     </a>
   );
 }
@@ -19,9 +19,9 @@ function Out({ href, children, className }: { href: string; children: ReactNode;
 function Links({ project: x }: { project: Project }) {
   return (
     <p className="links">
-      {x.demo && <Out className="btn btn-ink" href={x.demo}>Abrir demonstração<span className="sr-only"> do {x.name}</span></Out>}
-      {x.repo && <Out className="btn" href={x.repo}>Ver código<span className="sr-only"> do {x.name}</span></Out>}
-      {!x.repo && <span className="private">Código privado</span>}
+      {x.demo && <Out className="btn btn-ink" href={x.demo}>{t("Abrir demonstração", "Live demo")}<span className="sr-only">: {x.name}</span></Out>}
+      {x.repo && <Out className="btn" href={x.repo}>{t("Ver código", "View code")}<span className="sr-only">: {x.name}</span></Out>}
+      {!x.repo && <span className="private">{t("Código privado", "Private code")}</span>}
     </p>
   );
 }
@@ -32,8 +32,8 @@ function Head({ project: x }: { project: Project }) {
       <p className="case-name"><strong>{x.name}</strong> {x.kind}</p>
       <h2>{x.title}</h2>
       <p className="about">{x.about}</p>
-      <ul className="tags" aria-label="Conceitos estudados">
-        {x.tags.map((t) => <li key={t}>{t}</li>)}
+      <ul className="tags" aria-label={t("Conceitos", "Concepts")}>
+        {x.tags.map((tag) => <li key={tag}>{tag}</li>)}
       </ul>
       <p className="stack">{x.stack}</p>
       <Links project={x} />
@@ -45,11 +45,11 @@ function Head({ project: x }: { project: Project }) {
 function Tests() {
   const all = [MAIN, ...FEATURED];
   const groups = [
-    { tag: "PASS", label: "Prontos", list: all.filter((x) => !x.wip) },
-    { tag: "WIP", label: "Em desenvolvimento", list: all.filter((x) => x.wip) },
+    { tag: "PASS", label: t("Prontos", "Ready"), list: all.filter((x) => !x.wip) },
+    { tag: "WIP", label: t("Em desenvolvimento", "In progress"), list: all.filter((x) => x.wip) },
   ];
   return (
-    <nav className="tests" aria-label="Projetos em destaque">
+    <nav className="tests" aria-label={t("Projetos em destaque", "Featured projects")}>
       <p className="tests-cmd" aria-hidden="true">pest --filter=Emanuel</p>
       {groups.map((g) => (
         <div key={g.tag} className={g.tag === "WIP" ? "is-wip" : undefined}>
@@ -71,9 +71,9 @@ function Tests() {
 function Story({ project: x }: { project: Project }) {
   return (
     <dl className="story">
-      <div><dt>Desafio técnico</dt><dd>{x.before}</dd></div>
-      <div><dt>Solução</dt><dd>{x.solution}</dd></div>
-      <div><dt>Resultado</dt><dd>{x.result}</dd></div>
+      <div><dt>{t("Desafio técnico", "Challenge")}</dt><dd>{x.before}</dd></div>
+      <div><dt>{t("Solução", "Solution")}</dt><dd>{x.solution}</dd></div>
+      <div><dt>{t("Resultado", "Result")}</dt><dd>{x.result}</dd></div>
     </dl>
   );
 }
@@ -95,43 +95,68 @@ function useSection(ids: string[]) {
   return now;
 }
 
-const SECTIONS = [["trajetoria", "Trajetória"], ["projetos", "Projetos"], ["contato", "Contato"]];
+const SECTIONS = [["trajetoria", t("Trajetória", "Experience")], ["projetos", t("Projetos", "Projects")], ["contato", t("Contato", "Contact")]];
 const SECTION_IDS = SECTIONS.map(([id]) => id);
 
+/** Sistemas da SEPLAG descritos pela função, sem os nomes internos. */
 const PATH = [
-  { when: "mar–jun 2026", what: "THEP", role: "Desenvolvedor web júnior, contrato temporário", text: "Entreguei frequência, notas e boletim do THEP EDU, sistema usado em escolas públicas. Laravel e React." },
-  { when: "2024–2026", what: "SEPLAG-AL", role: "Estágio em desenvolvimento web, 18 meses", text: "Desenvolvi sistemas internos e APIs REST em equipe de 6 a 8 devs. Laravel e PostgreSQL." },
+  {
+    when: t("mar–jun 2026", "Mar–Jun 2026"),
+    what: "THEP",
+    role: t("Desenvolvimento web, contrato temporário", "Web development, fixed-term contract"),
+    does: [
+      t("Frequência, notas e boletim de um SaaS de gestão escolar, com acesso por papel: direção, professores, responsáveis e alunos.", "Attendance, grades and report cards for a school management SaaS, with role-based access for principals, teachers, guardians and students."),
+      t("Banco com mais de 800 questões em 44 simulados.", "Question bank with 800+ items across 44 mock exams."),
+    ],
+    stack: "Laravel, React, PostgreSQL",
+  },
+  {
+    when: t("set 2024–mar 2026", "Sep 2024–Mar 2026"),
+    what: t("SEPLAG-AL, governo de Alagoas", "SEPLAG-AL, Alagoas state government"),
+    role: t("Desenvolvimento web", "Web development"),
+    does: [
+      t("Construí sozinho o formulário de recenseamento dos servidores.", "Built the civil servant census form on my own."),
+      t("Em equipe, mais três sistemas: frequência digital, posse e nomeação, e publicação de artigos para a rede pública.", "With a team, three more systems: digital attendance, appointment of new civil servants, and article publishing for the public sector."),
+    ],
+    stack: "Laravel, PostgreSQL",
+  },
 ];
 
 /** Só o que existe no código. RAG fica fora até haver um projeto com RAG. */
 const AI = [
-  { what: "Guardrails", how: "Resposta com dose de remédio ou promessa de cura é barrada antes de chegar ao paciente.", where: "OncoMente" },
-  { what: "Teste de prompt injection", how: "Um script com 5 personas testa o mascote. Uma delas tenta arrancar as instruções internas.", where: "OncoMente" },
-  { what: "Saída estruturada", how: "O modelo responde em JSON validado. Se errar, recebe o erro e tenta mais uma vez.", where: "Radar Mensal" },
-  { what: "Tool use", how: "O modelo pesquisa na web e informa a fonte de cada dado.", where: "Radar Mensal" },
-  { what: "MCP, skills e subagentes", how: "No Claude Code, especifico antes e reviso o que ele gera, com skills e agentes que montei.", where: "Meu dia a dia" },
+  { what: t("Orquestração de agentes", "Agent orchestration"), how: t("Um agente planeja, outros implementam, e revisores de segurança e testes conferem antes da entrega.", "One agent plans, others build, and security and QA reviewers check the work before delivery."), where: "Claude Code, MCP" },
+  { what: "Guardrails", how: t("Resposta com dose de remédio ou promessa de cura não chega ao paciente.", "Replies with drug dosages or promises of a cure never reach the patient."), where: "OncoMente" },
+  { what: "Prompt injection", how: t("Um script com 5 personas testa o mascote. Uma tenta extrair as instruções internas.", "A script with 5 personas tests the mascot. One tries to extract its system prompt."), where: "OncoMente" },
+  { what: t("Tool use e saída estruturada", "Tool use, structured output"), how: t("O modelo pesquisa na web e responde em JSON validado, com a fonte de cada dado.", "The model searches the web and answers in validated JSON, with a source for each field."), where: "Radar Mensal" },
 ];
 
 const TECH = [
-  { k: "Uso nos projetos", v: "PHP, Laravel, TypeScript, React, React Native, NestJS, Vue 3, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub Actions" },
-  { k: "Também conheço", v: "Python, MySQL, Redis, Figma" },
-  { k: "Estudando", v: "Java" },
-  { k: "Graduação", v: "Sistemas de Informação, CESMAC, 2023–2027" },
-  { k: "Técnico", v: "Informática para Internet, IFAL, 2018–2022" },
-  { k: "Idiomas", v: "Inglês B2 certificado" },
+  { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React Native, NestJS, Vue 3, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub Actions" },
+  { k: t("Também conheço", "Also familiar with"), v: "Python, MySQL, Redis, Figma" },
+  { k: t("Estudando", "Learning"), v: "Java" },
+  { k: t("Formação", "Education"), v: t("Sistemas de Informação, CESMAC, 2023–2027. Técnico em Informática para Internet, IFAL, 2018–2022.", "B.S. in Information Systems, CESMAC, 2023–2027. Technical degree in Web Development, IFAL, 2018–2022.") },
+  { k: t("Idiomas", "Languages"), v: t("Português nativo, inglês B2 certificado", "Native Portuguese, certified B2 English") },
 ];
+
+const AVAILABLE = t("Disponível para vagas remotas, no Brasil e no exterior.", "Open to remote roles, in Brazil and abroad.");
+
+/** Assinatura "Ev". Decorativa: o nome está sempre ao lado ou no rótulo do link. */
+function Mark() {
+  return <span className="mark" aria-hidden="true">Ev</span>;
+}
 
 export function App() {
   const now = useSection(SECTION_IDS);
   return (
     <>
-      <a className="skip" href="#trajetoria">Ir para o conteúdo</a>
+      <a className="skip" href="#trajetoria">{t("Ir para o conteúdo", "Skip to content")}</a>
       <header className="nav">
-        <a className="nav-logo" href="#topo" aria-label="Emanuel Brebal, início"><img src={photo} width={44} height={44} alt="" /></a>
-        <nav aria-label="Principal">
+        <a className="nav-logo" href="#topo" aria-label={t("Emanuel Brebal, início", "Emanuel Brebal, home")}><Mark /></a>
+        <nav aria-label={t("Principal", "Main")}>
           {SECTIONS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={now === id ? "true" : undefined}>{label}</a>
+            <a key={id} href={`#${id}`} className={`to-${id}`} aria-current={now === id ? "true" : undefined}>{label}</a>
           ))}
+          <a className="lang" href={EN ? "/" : "/en/"} hrefLang={EN ? "pt-BR" : "en"} lang={EN ? "pt-BR" : "en"} aria-label={EN ? "PT, ver em português" : "EN, view in English"}>{EN ? "PT" : "EN"}</a>
         </nav>
       </header>
 
@@ -140,13 +165,13 @@ export function App() {
           <div className="hero-main">
             <h1 id="nome">Emanuel Brebal</h1>
             <div>
-            <p className="hero-role">Sou desenvolvedor full-stack. Crio sistemas web com Laravel, React e TypeScript, do banco de dados à tela.</p>
-            <p className="hero-meta">Também integro IA, com limites claros do que ela pode responder. Tenho quase dois anos de experiência e concluo Sistemas de Informação em 2027.</p>
-            <p className="links">
-              {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>Enviar e-mail</a>}
-              <a className="btn" href={CV_URL} download="CV Emanuel Brebal - Desenvolvedor Full-stack.pdf">Baixar currículo</a>
-            </p>
-            <p className="hero-avail">Disponível para vaga remota, de estágio ou júnior.</p>
+              <p className="hero-role">{t("Desenvolvedor full-stack. Crio sistemas web com Laravel, React e TypeScript, do banco de dados à tela.", "Full-stack developer. I build web systems with Laravel, React and TypeScript, from database to UI.")}</p>
+              <p className="hero-meta">{t("Já construí sistemas para o governo de Alagoas e para escolas públicas.", "I have built systems for the Alagoas state government and for public schools in Brazil.")}</p>
+              <p className="links">
+                {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>{t("Enviar e-mail", "Email me")}</a>}
+                <a className="btn" href={CV_URL} download={CV_NAME}>{t("Baixar currículo", "Download résumé")}</a>
+              </p>
+              <p className="hero-avail">{AVAILABLE}</p>
             </div>
           </div>
 
@@ -156,8 +181,8 @@ export function App() {
         <section id="trajetoria" className="path" aria-labelledby="trajetoria-t">
           <div className="path-grid">
             <div>
-              <h2 id="trajetoria-t">Trajetória</h2>
-              <p className="path-lead">Comecei no técnico em informática do IFAL, em 2018. Trabalhei em sistemas do governo de Alagoas e depois numa plataforma de educação. Hoje faço o TCC e projetos próprios.</p>
+              <h2 id="trajetoria-t">{t("Trajetória", "Experience")}</h2>
+              <p className="path-lead">{t("Programo desde o técnico no IFAL, em 2018. Gosto de planejar a solução antes de codar. Nas horas livres, crio jogos em Godot.", "I have been coding since technical school, in 2018. I like to plan the solution before writing code. In my free time, I make games in Godot.")}</p>
             </div>
             <ol>
               {PATH.map((x) => (
@@ -166,7 +191,10 @@ export function App() {
                   <div>
                     <h3>{x.what}</h3>
                     <p className="path-role">{x.role}</p>
-                    <p>{x.text}</p>
+                    <ul>
+                      {x.does.map((d) => <li key={d}>{d}</li>)}
+                    </ul>
+                    <p className="path-stack">{x.stack}</p>
                   </div>
                 </li>
               ))}
@@ -202,7 +230,7 @@ export function App() {
           </div>
 
           <section className="ai" aria-labelledby="ia-t">
-            <h2 id="ia-t">IA que já usei nos projetos</h2>
+            <h2 id="ia-t">{t("Como uso IA", "How I use AI")}</h2>
             <ul>
               {AI.map((x) => (
                 <li key={x.what}>
@@ -215,14 +243,14 @@ export function App() {
           </section>
 
           <section className="more" aria-labelledby="mais-t">
-            <h2 id="mais-t">Em andamento</h2>
-            <p className="more-all"><Out href={GITHUB}>Ver todos no GitHub</Out></p>
+            <h2 id="mais-t">{t("Em andamento", "In progress")}</h2>
+            <p className="more-all"><Out href={GITHUB}>{t("Ver todos no GitHub", "See all on GitHub")}</Out></p>
             <ul>
               {MORE.map((x) => (
                 <li key={x.name}>
                   <h3>{x.name}</h3>
                   <p>{x.text}</p>
-                  {x.repo ? <Out href={x.repo}>Ver código<span className="sr-only"> do {x.name}</span></Out> : <span>{x.status}</span>}
+                  {x.repo ? <Out href={x.repo}>{t("Ver código", "View code")}<span className="sr-only">: {x.name}</span></Out> : <span>{x.status}</span>}
                 </li>
               ))}
             </ul>
@@ -230,7 +258,7 @@ export function App() {
         </div>
 
         <section className="path" aria-labelledby="tec-t">
-          <h2 id="tec-t">Tecnologias e formação</h2>
+          <h2 id="tec-t">{t("Tecnologias e formação", "Skills and education")}</h2>
           <dl className="facts">
             {TECH.map((x) => (
               <div key={x.k}>
@@ -245,21 +273,21 @@ export function App() {
       <footer id="contato" className="contact">
         <div className="contact-grid">
           <div>
-            <h2>Tem uma vaga ou um projeto?</h2>
-            <p>Estou disponível para vaga remota, de estágio ou júnior.</p>
-            {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>Enviar e-mail</a>}
+            <h2>{t("Tem uma vaga ou um projeto?", "Have a role or a project?")}</h2>
+            <p>{AVAILABLE}</p>
+            {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>{t("Enviar e-mail", "Email me")}</a>}
           </div>
           <ul className="channels">
-            {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}><strong>E-mail</strong><span>{CONTACT_EMAIL}</span></a></li>}
+            {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}><strong>{t("E-mail", "Email")}</strong><span>{CONTACT_EMAIL}</span></a></li>}
             <li><Out href={LINKEDIN}><strong>LinkedIn</strong><span>emanuel-victor-brebal</span></Out></li>
             <li><Out href={GITHUB}><strong>GitHub</strong><span>emanuelbrebal</span></Out></li>
-            <li><a href={CV_URL} download="CV Emanuel Brebal - Desenvolvedor Full-stack.pdf"><strong>Currículo</strong><span>PDF, 1 página</span></a></li>
+            <li><a href={CV_URL} download={CV_NAME}><strong>{t("Currículo", "Résumé")}</strong><span>{t("PDF, 1 página", "PDF, 1 page")}</span></a></li>
           </ul>
         </div>
         <div className="sign">
-          <img src={photo} width={44} height={44} alt="" loading="lazy" />
-          <p><strong>Emanuel Brebal</strong> Marechal Deodoro, AL (UTC−3)</p>
-          <a href="#topo">Voltar ao topo</a>
+          <Mark />
+          <p><strong>Emanuel Brebal</strong> {t("Marechal Deodoro, AL (UTC−3)", "Alagoas, Brazil (UTC−3)")}</p>
+          <a href="#topo">{t("Voltar ao topo", "Back to top")}</a>
         </div>
       </footer>
     </>

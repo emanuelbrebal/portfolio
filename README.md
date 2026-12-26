@@ -17,8 +17,9 @@ npm run build            # checa os tipos e gera dist/
 |---|---|
 | Projetos: textos, links, prints | `src/projects.tsx` |
 | Demais seções | `src/App.tsx` |
+| Idiomas | `t("português", "english")` em cada texto; páginas `/` e `/en/` |
 | Cores · estilos | `src/styles.css` |
-| Currículo | `cv/make_cv.py`, que gera `public/curriculo.pdf` |
+| Currículo | `cv/make_cv.py`, que gera `public/curriculo.pdf` e `public/resume.pdf` |
 
 **Quando um app for ao ar:** preencha `demo` no projeto, em `src/projects.tsx`. O botão "Abrir demonstração" aparece sozinho.
 

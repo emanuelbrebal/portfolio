@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { t } from "./lang";
 
 const STEPS = [
-  { t: "Monta o contexto", d: "Dado de saúde só com consentimento." },
-  { t: "Filtra emergência", d: "Lista de palavras de alerta, antes da IA." },
-  { t: "IA responde", d: "Perfil sem nome, e-mail ou telefone." },
-  { t: "Valida a resposta", d: "Se reprovar, vai uma resposta padrão." },
+  { k: t("Monta o contexto", "Build the context"), d: t("Dado de saúde só com consentimento.", "Health data only with consent.") },
+  { k: t("Filtra emergência", "Emergency filter"), d: t("Lista de palavras de alerta, antes da IA.", "List of warning words, before the AI.") },
+  { k: t("IA responde", "AI replies"), d: t("Perfil sem nome, e-mail ou telefone.", "Profile without name, email or phone.") },
+  { k: t("Valida a resposta", "Validate the reply"), d: t("Se reprovar, vai uma resposta padrão.", "If it fails, a standard reply is sent.") },
 ];
 
 /** Caminho de uma mensagem no OncoMente. Segue mascot.service.ts. */
@@ -12,27 +13,27 @@ export function MessageFlow() {
   const [urgent, setUrgent] = useState(true);
   return (
     <div className="flow">
-      <h3>O que acontece quando o paciente escreve</h3>
-      <div className="flow-pick" role="group" aria-label="Tipo de mensagem">
-        <button type="button" aria-pressed={urgent} onClick={() => setUrgent(true)}>Emergência</button>
-        <button type="button" aria-pressed={!urgent} onClick={() => setUrgent(false)}>Mensagem comum</button>
+      <h3>{t("O que acontece quando o paciente escreve", "What happens when a patient writes")}</h3>
+      <div className="flow-pick" role="group" aria-label={t("Tipo de mensagem", "Message type")}>
+        <button type="button" aria-pressed={urgent} onClick={() => setUrgent(true)}>{t("Emergência", "Emergency")}</button>
+        <button type="button" aria-pressed={!urgent} onClick={() => setUrgent(false)}>{t("Mensagem comum", "Regular message")}</button>
       </div>
       <ol className="flow-steps">
         {STEPS.map((s, i) => {
           const skipped = urgent && i > 1;
           return (
-            <li key={s.t} className={`${skipped ? "is-off" : ""} ${urgent && i === 1 ? "is-stop" : ""}`}>
-              <strong>{s.t}</strong>
-              <span>{skipped ? "Pulado." : s.d}</span>
+            <li key={s.k} className={`${skipped ? "is-off" : ""} ${urgent && i === 1 ? "is-stop" : ""}`}>
+              <strong>{s.k}</strong>
+              <span>{skipped ? t("Pulado.", "Skipped.") : s.d}</span>
             </li>
           );
         })}
       </ol>
       <p className="flow-end" aria-live="polite">
         {urgent ? (
-          <>O paciente recebe na hora: <mark>CVV 188, SAMU 192</mark> e o caminho do botão do pânico.</>
+          <>{t("O paciente recebe na hora:", "The patient gets, right away:")} <mark>CVV 188, SAMU 192</mark> {t("e o caminho do botão do pânico.", "and the way to the panic button.")}</>
         ) : (
-          <>O paciente recebe uma resposta curta, <mark>já validada</mark>.</>
+          <>{t("O paciente recebe uma resposta curta,", "The patient gets a short reply,")} <mark>{t("já validada", "already validated")}</mark>.</>
         )}
       </p>
     </div>
@@ -43,8 +44,8 @@ export function MessageFlow() {
 export function RaceProof() {
   return (
     <div className="proof">
-      <h3>A trava, no código da compra</h3>
-      <pre tabIndex={0} aria-label="Trecho de ComprarNumeros.php"><code>{`Numero::query()
+      <h3>{t("A trava, no código da compra", "The lock, in the purchase code")}</h3>
+      <pre tabIndex={0} aria-label={t("Trecho de ComprarNumeros.php", "Excerpt from ComprarNumeros.php")}><code>{`Numero::query()
   ->where('id_rifa', $rifa->id)
   ->whereIn('descricao', $numeros)
   ->orderBy('descricao')
@@ -53,7 +54,7 @@ export function RaceProof() {
       <div className="race">
         <ol aria-hidden="true">
           {Array.from({ length: 8 }, (_, i) => (
-            <li key={i} className={i === 0 ? "is-win" : ""}>{i === 0 ? "vendeu" : "recusado"}</li>
+            <li key={i} className={i === 0 ? "is-win" : ""}>{i === 0 ? t("vendeu", "sold") : t("recusado", "rejected")}</li>
           ))}
         </ol>
       </div>
@@ -66,17 +67,17 @@ export function SourceRule() {
   return (
     <div className="proof">
       <table className="rule">
-        <caption>Quem vence quando as fontes discordam</caption>
+        <caption>{t("Quem vence quando as fontes discordam", "Which source wins when they disagree")}</caption>
         <thead>
-          <tr><th scope="col">Peso</th><th scope="col">Fonte</th></tr>
+          <tr><th scope="col">{t("Peso", "Weight")}</th><th scope="col">{t("Fonte", "Source")}</th></tr>
         </thead>
         <tbody>
-          <tr className="is-win"><td>3</td><td><mark>Edital, banca ou .gov.br</mark></td></tr>
-          <tr><td>2</td><td>Site agregador</td></tr>
-          <tr><td>1</td><td>IA sem fonte oficial</td></tr>
+          <tr className="is-win"><td>3</td><td><mark>{t("Edital, banca ou .gov.br", "Official notice or .gov.br")}</mark></td></tr>
+          <tr><td>2</td><td>{t("Site agregador", "Aggregator site")}</td></tr>
+          <tr><td>1</td><td>{t("IA sem fonte oficial", "AI without an official source")}</td></tr>
         </tbody>
       </table>
-      <p>No empate, vale a fonte publicada por último.</p>
+      <p>{t("No empate, vale a fonte publicada por último.", "On a tie, the most recently published source wins.")}</p>
     </div>
   );
 }

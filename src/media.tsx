@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "./lang";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -43,12 +44,12 @@ export function Video({ src, poster, label, caption, kind, w, h }: VideoProps) {
   return (
     <figure className={`shot shot-${kind}`}>
       <div className="shot-frame" style={{ aspectRatio: `${w} / ${h}` }}>
-        <video ref={ref} src={src} poster={poster} width={w} height={h} muted loop playsInline preload="none" aria-label={`Gravação: ${label}`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <video ref={ref} src={src} poster={poster} width={w} height={h} muted loop playsInline preload="none" aria-label={`${t("Gravação", "Recording")}: ${label}`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       </div>
       <figcaption>
         <button type="button" className="shot-toggle" onClick={toggle}>
-          {playing ? "Pausar" : "Reproduzir"}
-          <span className="sr-only"> a gravação: {label}</span>
+          {playing ? t("Pausar", "Pause") : t("Reproduzir", "Play")}
+          <span className="sr-only"> {t("a gravação", "the recording")}: {label}</span>
         </button>
         <span>{caption}</span>
       </figcaption>
