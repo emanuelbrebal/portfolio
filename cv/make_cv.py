@@ -53,9 +53,9 @@ def build(out, title, en):
     H(t("Experiência", "Experience"))
     R(t("<b>Desenvolvedor Web</b> (contrato temporário), THEP", "<b>Web Developer</b> (fixed-term contract), THEP"), t("Mar. 2026 a jun. 2026", "Mar 2026 – Jun 2026"))
     P("Laravel, React, PostgreSQL, Laravel Cloud, Vercel", meta)
-    B(t("Entreguei os módulos de frequência, notas e boletim de um SaaS de gestão escolar, com acesso por papel: direção, professores, funcionários, responsáveis e alunos.", "Delivered the attendance, grades and report card modules of a school management SaaS, with role-based access for principals, teachers, staff, guardians and students."))
-    B(t("Estruturei um banco de mais de 800 questões em 44 simulados, mantendo consistentes os dados usados pelos módulos de avaliação.", "Structured a bank of 800+ questions across 44 mock exams, keeping data consistent for the assessment modules."))
-    B(t("Revisei código gerado por IA (Cursor e Claude Code): validei entregas, apontei casos de borda e conferi a prontidão para produção.", "Reviewed AI-generated code (Cursor and Claude Code): validated deliveries, flagged edge cases and checked production readiness."))
+    B(t("Entreguei os módulos de frequência, notas e boletim de um SaaS de gestão escolar usado em escolas públicas de municípios do Nordeste, com acesso por papel: direção, professores, funcionários, responsáveis e alunos.", "Delivered the attendance, grades and report card modules of a school management SaaS used in public schools across cities in Northeast Brazil, with role-based access for principals, teachers, staff, guardians and students."))
+    B(t("Estruturei um banco de mais de 800 questões em 44 simulados, mantendo consistentes os dados usados pelos módulos de avaliação.", "Organized a bank of 800+ questions into 44 mock exams, keeping data consistent for the assessment modules."))
+    B(t("Revisei código gerado por IA (Cursor e Claude Code): validei entregas, apontei casos de borda e conferi a prontidão para produção.", "Reviewed AI-generated code (Cursor and Claude Code): tested changes, flagged edge cases and checked production readiness."))
     R(t("<b>Desenvolvedor Web</b> (estágio), Secretaria de Estado do Planejamento de Alagoas (SEPLAG)", "<b>Web Developer</b> (internship), Alagoas State Department of Planning (SEPLAG)"), t("Set. 2024 a mar. 2026", "Sep 2024 – Mar 2026"))
     P("PHP, Laravel, Blade, PostgreSQL", meta)
     B(t("Construí sozinho, do início ao fim, o formulário de recenseamento dos servidores.", "Built the civil servant census form on my own, from start to finish."))
@@ -63,11 +63,11 @@ def build(out, title, en):
     B(t("Trabalhei com Scrum e Kanban em equipe de 6 a 8 desenvolvedores, integrei sistemas por APIs REST e escrevi documentação para os usuários.", "Worked with Scrum and Kanban in a team of 6 to 8 developers, integrated systems through REST APIs and wrote user documentation."))
 
     H(t("Projetos", "Projects"))
-    R(f"<b>OncoMente</b>, {t('TCC para um cliente real', 'capstone project for a real client')}, {code('cancer-health-care-app')}", t("Set. 2025, em andamento", "Sep 2025 – present"))
+    R(f"<b>OncoMente</b>, {t('TCC para um cliente real, desenvolvido sozinho', 'capstone for a real client, sole developer')}, {code('cancer-health-care-app')}", t("Set. 2025, em andamento", "Sep 2025 – present"))
     P("React Native (Expo), NestJS, React, Prisma, PostgreSQL, Docker", meta)
     B(t("Guia de bolso para pacientes oncológicos: app com mascote de IA, painel web e API com mais de 70 endpoints REST.", "Pocket guide for cancer patients: mobile app with an AI mascot, web dashboard and an API with 70+ REST endpoints."))
     B(t("Um filtro de palavras de alerta mostra os contatos do CVV e do SAMU antes de a mensagem chegar ao modelo. Testes com 5 personas, incluindo prompt injection.", "A warning-word filter shows crisis and ambulance numbers before the message reaches the model. Tested with 5 personas, including prompt injection."))
-    B(t("Conduzi reuniões com os clientes, levantei casos de uso e desenhei a arquitetura.", "Ran client meetings, gathered use cases and designed the architecture."))
+    B(t("Conduzi reuniões com os clientes, levantei casos de uso e desenhei a arquitetura.", "Ran client meetings, gathered requirements and designed the architecture."))
     R(f"<b>Cravei!</b>, {code('cravei-laravel')}", "2026")
     P("Laravel 12, Inertia, React 19, TypeScript, PostgreSQL", meta)
     B(t("App de rifas que impede vender o mesmo número duas vezes, com bloqueio de linhas no PostgreSQL e teste de concorrência com processos paralelos.", "Raffle app that prevents selling the same number twice, using PostgreSQL row locks and a concurrency test with parallel processes."))
@@ -80,14 +80,14 @@ def build(out, title, en):
 
     H(t("Formação", "Education"))
     R(t("<b>Bacharelado em Sistemas de Informação</b>, CESMAC, Maceió", "<b>B.S. in Information Systems</b>, CESMAC, Maceió"), t("Ago. 2023 a ago. 2027 (previsto)", "Aug 2023 – Aug 2027 (expected)"))
-    P(t("Iniciação científica no AgentShield IA: ataques e defesas em modelos de linguagem.", "Undergraduate research at AgentShield IA: attacks and defenses in language models."))
+    P(t("Iniciação científica no AgentShield IA: ataques e defesas em modelos de linguagem.", "Undergraduate research at AgentShield IA: attacks on language models and how to defend them."))
     R(t("<b>Técnico em Informática para Internet</b>, IFAL, Maceió", "<b>Technical degree in Web Development</b>, IFAL, Maceió"), t("Mar. 2018 a mar. 2022", "Mar 2018 – Mar 2022"))
 
     H(t("Tecnologias", "Skills"))
     for k, v in (
         (t("Linguagens", "Languages"), t("PHP, TypeScript, JavaScript, SQL, Python. Java em estudo.", "PHP, TypeScript, JavaScript, SQL, Python. Learning Java.")),
         (t("Back-end e dados", "Back end and data"), t("Laravel, NestJS, Prisma, APIs REST, PostgreSQL, MySQL, Redis.", "Laravel, NestJS, Prisma, REST APIs, PostgreSQL, MySQL, Redis.")),
-        ("Front-end", "React, React Native, Vue.js, Inertia, Tailwind CSS."),
+        (t("Front-end", "Front end"), "React, React Native, Vue.js, Inertia, Tailwind CSS."),
         (t("IA", "AI"), t("Guardrails, tool use, saída estruturada, orquestração de agentes no Claude Code, MCP.", "Guardrails, tool use, structured output, agent orchestration in Claude Code, MCP.")),
         (t("Práticas", "Practices"), t("Pest, GitHub Actions, Docker, Git, Linux, Scrum, Kanban, Figma.", "Pest, GitHub Actions, Docker, Git, Linux, Scrum, Kanban, Figma.")),
     ):

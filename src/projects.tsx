@@ -46,9 +46,9 @@ export const MAIN: Project = {
   wip: true,
   name: "OncoMente",
   short: t("Guia de bolso do paciente oncológico", "Pocket guide for cancer patients"),
-  kind: t("TCC para um cliente real", "Capstone project for a real client"),
+  kind: t("TCC para um cliente real, desenvolvido sozinho", "Capstone for a real client, sole developer"),
   title: t("Guia de bolso para o paciente oncológico", "A pocket guide for cancer patients"),
-  about: t("Autocuidado, direitos, agenda do tratamento, diário e um mascote de IA para conversar.", "Self-care, patient rights, treatment calendar, journal and an AI mascot to talk to."),
+  about: t("Autocuidado, direitos, agenda do tratamento, diário e um mascote de IA para conversar.", "Self-care, patient rights, treatment calendar, journal and an AI chat mascot."),
   before: t("O paciente pode estar em crise quando escreve para a IA.", "A patient may be in crisis when they message the AI."),
   solution: t("Um filtro procura palavras de alerta antes da IA e mostra os contatos do CVV e do SAMU.", "A filter looks for warning words before the AI runs and shows crisis and ambulance numbers."),
   result: t("App, painel web e API com mais de 70 endpoints, do levantamento com o cliente ao código.", "Mobile app, web dashboard and an API with 70+ endpoints, from client interviews to code."),
@@ -56,7 +56,7 @@ export const MAIN: Project = {
   stack: "React Native, NestJS, React, Prisma, PostgreSQL",
   repo: gh("cancer-health-care-app"),
   proof: <MessageFlow />,
-  media: <Video src={oncoVideo} poster={oncoPoster} label={t("uso do OncoMente", "using OncoMente")} caption={t("Gravado no navegador, sem a API.", "Recorded in the browser, without the API.")} kind="phone" w={390} h={844} />,
+  media: <Video src={oncoVideo} poster={oncoPoster} label={t("uso do OncoMente", "using OncoMente")} caption={t("Demonstração da interface, com a API desligada.", "Interface demo, API not connected.")} kind="phone" w={390} h={844} />,
 };
 
 export const FEATURED: Project[] = [
@@ -79,13 +79,13 @@ export const FEATURED: Project[] = [
   {
     id: "radar",
     name: "Radar Mensal",
-    short: t("Editais e inscrições de concursos", "Public-sector exam tracker"),
+    short: t("Editais e inscrições de concursos", "Government job exam tracker"),
     kind: t("Projeto próprio, em uso", "Personal project, in use"),
-    title: t("App para acompanhar editais e inscrições de concursos", "Track public-sector job exams and deadlines"),
-    about: t("Reúne inscrição e prova de concursos de TI num calendário, com web scraping e IA.", "Collects registration and exam dates for government IT jobs in Brazil into one calendar, using web scraping and AI."),
+    title: t("App para acompanhar editais e inscrições de concursos", "Track government job exams and deadlines"),
+    about: t("Reúne inscrição e prova de concursos de TI num calendário, com web scraping e IA.", "In Brazil, most government jobs are filled through competitive exams. This app gathers IT exam dates into one calendar, using web scraping and AI."),
     before: t("Cada fonte pode informar uma data diferente para a mesma prova.", "Each source may report a different date for the same exam."),
     solution: t("Fonte oficial vale mais que site agregador, e cada dado guarda de onde veio. Se uma fonte cai, a busca continua.", "Official sources outrank aggregators, and every field records where it came from. If one source fails, the run continues."),
-    result: t("Site agregador não sobrescreve data oficial. Mais de 250 testes.", "An aggregator never overwrites an official date. 250+ tests."),
+    result: t("Mais de 250 testes e integração contínua.", "250+ tests and continuous integration."),
     tags: ["web scraping", t("prioridade de fontes", "source ranking"), t("tolerância a falhas", "fault tolerance")],
     stack: "Laravel 13, Inertia, React 19, PostgreSQL",
     // Repositório privado. Quando for público: repo: gh("monthly-radar")
@@ -111,5 +111,5 @@ export const FEATURED: Project[] = [
 
 export const MORE = [
   { name: "NutriFlow", status: "", text: t("Avaliação física e dieta para nutricionistas e pacientes.", "Body assessment and meal plans for nutritionists and patients."), repo: gh("nutriflow-app", "docs/readme-screenshots") },
-  { name: "AgentShield IA", status: t("Iniciação científica", "Undergraduate research"), text: t("Pesquisa sobre ataques e defesas em modelos de linguagem.", "Research on attacks and defenses in language models."), repo: undefined },
+  { name: "AgentShield IA", status: t("Iniciação científica", "Undergraduate research"), text: t("Pesquisa sobre ataques e defesas em modelos de linguagem.", "Research on attacks on language models and how to defend them."), repo: undefined },
 ];

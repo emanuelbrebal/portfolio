@@ -103,38 +103,36 @@ const PATH = [
   {
     when: t("mar–jun 2026", "Mar–Jun 2026"),
     what: "THEP",
-    role: t("Desenvolvimento web, contrato temporário", "Web development, fixed-term contract"),
     does: [
-      t("Frequência, notas e boletim de um SaaS de gestão escolar, com acesso por papel: direção, professores, responsáveis e alunos.", "Attendance, grades and report cards for a school management SaaS, with role-based access for principals, teachers, guardians and students."),
-      t("Banco com mais de 800 questões em 44 simulados.", "Question bank with 800+ items across 44 mock exams."),
+      t("Entreguei os módulos de frequência, notas e boletim de um SaaS de gestão escolar, com acesso por papel, da direção ao aluno.", "Delivered the attendance, grades and report card modules of a school management SaaS, with role-based access for everyone from principals to students."),
+      t("Organizei mais de 800 questões em 44 simulados.", "Organized 800+ questions into 44 mock exams."),
     ],
     stack: "Laravel, React, PostgreSQL",
   },
   {
     when: t("set 2024–mar 2026", "Sep 2024–Mar 2026"),
     what: t("SEPLAG-AL, governo de Alagoas", "SEPLAG-AL, Alagoas state government"),
-    role: t("Desenvolvimento web", "Web development"),
     does: [
       t("Construí sozinho o formulário de recenseamento dos servidores.", "Built the civil servant census form on my own."),
-      t("Em equipe, mais três sistemas: frequência digital, posse e nomeação, e publicação de artigos para a rede pública.", "With a team, three more systems: digital attendance, appointment of new civil servants, and article publishing for the public sector."),
+      t("Em equipe de 6 a 8 devs, mais três sistemas: frequência digital, posse e nomeação, e publicação de artigos para a rede pública.", "In a team of 6 to 8 developers, built three more systems: digital attendance, appointment of new civil servants, and article publishing for the public sector."),
     ],
-    stack: "Laravel, PostgreSQL",
+    stack: "Laravel, Blade, PostgreSQL",
   },
 ];
 
 /** Só o que existe no código. RAG fica fora até haver um projeto com RAG. */
 const AI = [
   { what: t("Orquestração de agentes", "Agent orchestration"), how: t("Um agente planeja, outros implementam, e revisores de segurança e testes conferem antes da entrega.", "One agent plans, others build, and security and QA reviewers check the work before delivery."), where: "Claude Code, MCP" },
-  { what: "Guardrails", how: t("Resposta com dose de remédio ou promessa de cura não chega ao paciente.", "Replies with drug dosages or promises of a cure never reach the patient."), where: "OncoMente" },
+  { what: "Guardrails", how: t("Um validador barra respostas com dose de remédio ou promessa de cura antes de chegarem ao paciente.", "A validator blocks replies with drug dosages or promises of a cure before they reach the patient."), where: "OncoMente" },
   { what: "Prompt injection", how: t("Um script com 5 personas testa o mascote. Uma tenta extrair as instruções internas.", "A script with 5 personas tests the mascot. One tries to extract its system prompt."), where: "OncoMente" },
-  { what: t("Tool use e saída estruturada", "Tool use, structured output"), how: t("O modelo pesquisa na web e responde em JSON validado, com a fonte de cada dado.", "The model searches the web and answers in validated JSON, with a source for each field."), where: "Radar Mensal" },
+  { what: t("Tool use e saída estruturada", "Tool use, structured output"), how: t("O modelo pesquisa na web e responde em JSON validado, com a fonte de cada dado.", "The model searches the web and returns validated JSON, with a source for each field."), where: "Radar Mensal" },
 ];
 
 const TECH = [
   { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React Native, NestJS, Vue 3, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub Actions" },
   { k: t("Também conheço", "Also familiar with"), v: "Python, MySQL, Redis, Figma" },
   { k: t("Estudando", "Learning"), v: "Java" },
-  { k: t("Formação", "Education"), v: t("Sistemas de Informação, CESMAC, 2023–2027. Técnico em Informática para Internet, IFAL, 2018–2022.", "B.S. in Information Systems, CESMAC, 2023–2027. Technical degree in Web Development, IFAL, 2018–2022.") },
+  { k: t("Formação", "Education"), v: t("Sistemas de Informação, CESMAC, 2023–2027 (previsto). Técnico em Informática para Internet, IFAL, 2018–2022.", "B.S. in Information Systems, CESMAC, 2023–2027 (expected). Technical degree in Web Development, IFAL, 2018–2022.") },
   { k: t("Idiomas", "Languages"), v: t("Português nativo, inglês B2 certificado", "Native Portuguese, certified B2 English") },
 ];
 
@@ -166,7 +164,7 @@ export function App() {
             <h1 id="nome">Emanuel Brebal</h1>
             <div>
               <p className="hero-role">{t("Desenvolvedor full-stack. Crio sistemas web com Laravel, React e TypeScript, do banco de dados à tela.", "Full-stack developer. I build web systems with Laravel, React and TypeScript, from database to UI.")}</p>
-              <p className="hero-meta">{t("Já construí sistemas para o governo de Alagoas e para escolas públicas.", "I have built systems for the Alagoas state government and for public schools in Brazil.")}</p>
+              <p className="hero-meta">{t("Já construí sistemas para o governo de Alagoas e módulos de uma plataforma usada em escolas públicas.", "I have built systems for the Alagoas state government in Brazil and modules of a platform used in public schools.")}</p>
               <p className="links">
                 {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>{t("Enviar e-mail", "Email me")}</a>}
                 <a className="btn" href={CV_URL} download={CV_NAME}>{t("Baixar currículo", "Download résumé")}</a>
@@ -182,7 +180,7 @@ export function App() {
           <div className="path-grid">
             <div>
               <h2 id="trajetoria-t">{t("Trajetória", "Experience")}</h2>
-              <p className="path-lead">{t("Programo desde o técnico no IFAL, em 2018. Gosto de planejar a solução antes de codar. Nas horas livres, crio jogos em Godot.", "I have been coding since technical school, in 2018. I like to plan the solution before writing code. In my free time, I make games in Godot.")}</p>
+              <p className="path-lead">{t("Programo desde o técnico no IFAL, em 2018. Gosto de planejar a solução antes de codar. Nas horas livres, crio jogos em Godot.", "I have been coding since I started technical school in 2018. I like to plan the solution before writing code. In my free time, I make games in Godot.")}</p>
             </div>
             <ol>
               {PATH.map((x) => (
@@ -190,7 +188,6 @@ export function App() {
                   <time>{x.when}</time>
                   <div>
                     <h3>{x.what}</h3>
-                    <p className="path-role">{x.role}</p>
                     <ul>
                       {x.does.map((d) => <li key={d}>{d}</li>)}
                     </ul>
@@ -198,6 +195,7 @@ export function App() {
                   </div>
                 </li>
               ))}
+              <li><span /><a className="path-cv" href={CV_URL} download={CV_NAME}>{t("Cargos e vínculos no currículo", "See my résumé for job titles and contract types")}</a></li>
             </ol>
           </div>
         </section>
@@ -243,7 +241,7 @@ export function App() {
           </section>
 
           <section className="more" aria-labelledby="mais-t">
-            <h2 id="mais-t">{t("Em andamento", "In progress")}</h2>
+            <h2 id="mais-t">{t("Outros projetos", "Other projects")}</h2>
             <p className="more-all"><Out href={GITHUB}>{t("Ver todos no GitHub", "See all on GitHub")}</Out></p>
             <ul>
               {MORE.map((x) => (
@@ -275,7 +273,6 @@ export function App() {
           <div>
             <h2>{t("Tem uma vaga ou um projeto?", "Have a role or a project?")}</h2>
             <p>{AVAILABLE}</p>
-            {CONTACT_EMAIL && <a className="btn btn-main" href={`mailto:${CONTACT_EMAIL}`}>{t("Enviar e-mail", "Email me")}</a>}
           </div>
           <ul className="channels">
             {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}><strong>{t("E-mail", "Email")}</strong><span>{CONTACT_EMAIL}</span></a></li>}

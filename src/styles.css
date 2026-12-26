@@ -786,9 +786,13 @@ pre mark {
   font-size: 1.125rem;
 }
 
-.path .path-role {
-  margin-bottom: 4px;
-  color: var(--ink);
+.path-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 600;
 }
 
 .path ol ul {
@@ -1001,7 +1005,10 @@ pre mark {
   .case-show { gap: 24px; }
   .case-show { margin-top: 24px; }
   .shot-phone { width: 200px; }
-  .race { display: none; }
+  .race,
+  #radar .proof,
+  .flow-steps { display: none; }
+  .flow-end { margin-top: 0; }
   #cravei .shot-frame img { aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; }
   .flow-steps li { padding-bottom: 16px; }
   .flow-end { font-size: 1.125rem; }
