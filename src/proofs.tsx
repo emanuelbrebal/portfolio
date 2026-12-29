@@ -1,7 +1,20 @@
 import { t } from "./lang";
 
-/** Trecho real de ComprarNumeros.php e resultado do teste (c) de CompraConcorrenteTest.php. */
-export function RaceProof() {
+/** Resultado do teste (c) de CompraConcorrenteTest.php. Os blocos são decorativos: o título já diz tudo. */
+export function RaceResult() {
+  return (
+    <div className="race">
+      <h3>{t("8 compras do mesmo número, ao mesmo tempo", "8 purchases of one number, at the same time")}</h3>
+      <p className="race-score"><strong>1</strong> {t("vendeu.", "sold.")} <strong>7</strong> {t("foram recusadas.", "were rejected.")}</p>
+      <ol aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => <li key={i} className={i === 0 ? "is-win" : ""}>{i === 0 ? "✓" : "×"}</li>)}
+      </ol>
+    </div>
+  );
+}
+
+/** Trecho real de ComprarNumeros.php. */
+export function LockCode() {
   return (
     <div className="proof">
       <h3>{t("A trava, no código da compra", "The lock in the purchase code")}</h3>
@@ -11,13 +24,6 @@ export function RaceProof() {
   ->orderBy('descricao')
   `}<mark>{`->lockForUpdate()`}</mark>{`
   ->get();`}</code></pre>
-      <div className="race">
-        <ol aria-hidden="true">
-          {Array.from({ length: 8 }, (_, i) => (
-            <li key={i} className={i === 0 ? "is-win" : ""}>{i === 0 ? t("vendeu", "sold") : t("recusado", "rejected")}</li>
-          ))}
-        </ol>
-      </div>
     </div>
   );
 }

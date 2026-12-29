@@ -30,8 +30,9 @@ function Links({ project: x }: { project: Project }) {
 function Head({ project: x }: { project: Project }) {
   return (
     <header className="case-head">
-      <p className="case-name"><strong>{x.name}</strong> {x.kind}</p>
-      <h2>{x.title}</h2>
+      <p className="case-kind">{x.kind}</p>
+      <h2>{x.name}</h2>
+      <p className="case-title">{x.title}</p>
       <p className="about">{x.about}</p>
       <ul className="tags" aria-label={t("Conceitos", "Concepts")}>
         {x.tags.map((tag) => <li key={tag}>{tag}</li>)}
@@ -76,6 +77,19 @@ function Story({ project: x }: { project: Project }) {
       <div><dt>{t("Solução", "Solution")}</dt><dd>{x.solution}</dd></div>
       <div><dt>{t("Resultado", "Result")}</dt><dd>{x.result}</dd></div>
     </dl>
+  );
+}
+
+/** Na ordem de leitura do celular: o que é, o app funcionando e só então a história técnica. */
+function Case({ project: x }: { project: Project }) {
+  return (
+    <article id={x.id} className={`case case-${x.layout}`}>
+      <Head project={x} />
+      <div className="case-media">{x.media}</div>
+      {x.score}
+      <Story project={x} />
+      {x.proof}
+    </article>
   );
 }
 
@@ -219,30 +233,8 @@ export function App() {
         </section>
 
         <div id="projetos">
-          <article id={MAIN.id} className="case case-main case-solo">
-            <div className="case-top">
-              <Head project={MAIN} />
-              <Story project={MAIN} />
-            </div>
-            <div className="case-show">
-              {MAIN.media}
-            </div>
-          </article>
-
-          <div className="cases">
-            {FEATURED.map((x) => (
-              <article key={x.id} id={x.id} className={`case case-card${x.proof ? "" : " case-solo"}`}>
-                <div className="case-top">
-                  <Head project={x} />
-                  <Story project={x} />
-                </div>
-                <div className="case-show">
-                  {x.proof}
-                  {x.media}
-                </div>
-              </article>
-            ))}
-          </div>
+          <Case project={MAIN} />
+          {FEATURED.map((x) => <Case key={x.id} project={x} />)}
 
           <section className="ai" aria-labelledby="ia-t">
             <h2 id="ia-t">{t("Como uso IA", "How I use AI")}</h2>
@@ -272,29 +264,30 @@ export function App() {
           </section>
         </div>
 
-        <section className="path" aria-labelledby="tec-t">
-          <h2 id="tec-t">{t("Tecnologias", "Skills")}</h2>
-          <dl className="facts">
-            {TECH.map((x) => (
-              <div key={x.k}>
-                <dt>{x.k}</dt>
-                <dd>{x.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="path" aria-labelledby="formacao-t">
-          <h2 id="formacao-t">{t("Formação", "Education")}</h2>
-          <ol className="edu">
-            {EDUCATION.map((x) => (
-              <li key={x.what}>
-                <time>{x.when}</time>
-                <h3>{x.what}</h3>
-                <p>{x.where}</p>
-              </li>
-            ))}
-          </ol>
+        <section className="path base" aria-label={t("Tecnologias e formação", "Skills and education")}>
+          <div>
+            <h2>{t("Tecnologias", "Skills")}</h2>
+            <dl className="facts">
+              {TECH.map((x) => (
+                <div key={x.k}>
+                  <dt>{x.k}</dt>
+                  <dd>{x.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h2>{t("Formação", "Education")}</h2>
+            <ol className="edu">
+              {EDUCATION.map((x) => (
+                <li key={x.what}>
+                  <time>{x.when}</time>
+                  <h3>{x.what}</h3>
+                  <p>{x.where}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
       </main>
 
