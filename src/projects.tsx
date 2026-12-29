@@ -112,6 +112,6 @@ export const FEATURED: Project[] = [
 ];
 
 export const MORE = [
-  { name: "NutriFlow", status: "", text: t("Avaliação física e dieta para nutricionistas e pacientes.", "Body assessment and meal plans for nutritionists and patients."), repo: gh("nutriflow-app", "docs/readme-screenshots") },
+  { name: "NutriFlow", status: "", text: t("Avaliação física e dieta para nutricionistas e pacientes.", "Body assessment and meal plans for nutritionists and patients."), repo: gh("nutriflow-app") },
   { name: "AgentShield IA", status: t("Iniciação científica", "Undergraduate research"), text: t("Pesquisa sobre ataques e defesas em modelos de linguagem.", "Research on attacks on language models and how to defend them."), repo: undefined },
 ];
