@@ -923,3 +923,5 @@ pre mark {
   #radar .proof { display: none; }
   #cravei .shot-frame img { aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; }
 }
+.case-head .links { align-items: center; }
+.links .wake { flex-basis: 100%; font-size: .875rem; opacity: .8; }

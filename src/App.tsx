@@ -22,6 +22,7 @@ function Links({ project: x }: { project: Project }) {
       {x.demo && <Out className="btn btn-ink" href={x.demo}>{t("Abrir demonstração", "Live demo")}<span className="sr-only">: {x.name}</span></Out>}
       {x.repo && <Out className="btn" href={x.repo}>{t("Ver código", "View code")}<span className="sr-only">: {x.name}</span></Out>}
       {!x.repo && <span className="private">{t("Código privado", "Private code")}</span>}
+      {x.demo && <span className="wake">{t("A demo pode levar até 1 min para abrir.", "The demo may take up to 1 min to load.")}</span>}
     </p>
   );
 }

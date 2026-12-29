@@ -72,6 +72,7 @@ export const FEATURED: Project[] = [
     tags: ["race condition", "deadlock", t("teste de concorrência", "concurrency testing")],
     stack: "Laravel 12, Inertia, React 19, PostgreSQL",
     repo: gh("cravei-laravel"),
+    demo: "https://cravei-demo.onrender.com",
     proof: <RaceProof />,
     media: <Shot small={cravei760} large={cravei1366} alt={t("Grade de números de uma rifa no Cravei!, com números livres, vendidos e escolhidos", "Raffle number grid in Cravei!, with available, sold and selected numbers")} />,
   },
@@ -88,6 +89,7 @@ export const FEATURED: Project[] = [
     tags: ["web scraping", t("prioridade de fontes", "source ranking"), t("tolerância a falhas", "fault tolerance")],
     stack: "Laravel 13, Inertia, React 19, PostgreSQL",
     // Repositório privado. Quando for público: repo: gh("monthly-radar")
+    demo: "https://monthly-radar-demo.onrender.com",
     proof: <SourceRule />,
     media: <Video src={radarVideo} poster={radarPoster} label={t("uso do Radar Mensal", "using Radar Mensal")} caption={t("Concursos fictícios.", "Fictional data.")} kind="browser" w={1280} h={800} />,
   },
@@ -104,6 +106,7 @@ export const FEATURED: Project[] = [
     tags: [t("autorização", "authorization"), t("anonimato", "anonymity"), t("minimização de dados", "data minimization")],
     stack: "Laravel 12, Inertia, Vue 3, PostgreSQL",
     repo: gh("community-safety-tool"),
+    demo: "https://community-safety-tool.onrender.com",
     media: <Video src={avisaVideo} poster={avisaPoster} label={t("uso do Avisa Aí", "using Avisa Aí")} caption={t("Morador publica sem nome; síndico aprova.", "A resident posts anonymously; the manager approves.")} kind="browser" w={1280} h={800} />,
   },
 ];
