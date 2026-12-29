@@ -35,6 +35,7 @@ def build(out, title, en):
     B = lambda x: S.append(Paragraph(x, bul, bulletText="•"))
     link = lambda href, x: f'<a href="{href}" color="#4A5A52">{x}</a>'
     code = lambda repo: link(f"https://github.com/emanuelbrebal/{repo}", t("código", "code"))
+    demo = lambda url: link(f"https://{url}.onrender.com", t("demonstração", "live demo"))
 
     def R(left, when):
         tb = Table([[Paragraph(left, row), Paragraph(when, right)]], colWidths=[None, 46 * mm])
@@ -68,13 +69,13 @@ def build(out, title, en):
     B(t("Guia de bolso para pacientes oncológicos: app com mascote de IA, painel web e API com mais de 70 endpoints REST.", "Pocket guide for cancer patients: mobile app with an AI mascot, web dashboard and an API with 70+ REST endpoints."))
     B(t("Um filtro de palavras de alerta mostra os contatos do CVV e do SAMU antes de a mensagem chegar ao modelo. Testes com 5 personas, incluindo prompt injection.", "A warning-word filter shows crisis and ambulance numbers before the message reaches the model. Tested with 5 personas, including prompt injection."))
     B(t("Conduzi reuniões com os clientes, levantei casos de uso, escrevi PRDs e desenhei a arquitetura.", "Ran client meetings, gathered requirements, wrote PRDs and designed the architecture."))
-    R(f"<b>Cravei!</b>, {code('cravei-laravel')}", "2026")
+    R(f"<b>Cravei!</b>, {demo('cravei-demo')}, {code('cravei-laravel')}", "2026")
     P("Laravel 12, Inertia, React 19, TypeScript, PostgreSQL", meta)
     B(t("App de rifas que impede vender o mesmo número duas vezes, com bloqueio de linhas no PostgreSQL e teste de concorrência com processos paralelos.", "Raffle app that prevents selling the same number twice, using PostgreSQL row locks and a concurrency test with parallel processes."))
-    R("<b>Radar Mensal</b>", "2026")
+    R(f"<b>Radar Mensal</b>, {demo('monthly-radar-demo')}", "2026")
     P("Laravel 13, Inertia, React 19, Tailwind 4, PostgreSQL", meta)
     B(t("Calendário de editais e inscrições de concursos de TI: web scraping em fila, prioridade para a fonte oficial, mais de 250 testes e integração contínua.", "Calendar of government IT job exams and deadlines: queued web scraping, priority for official sources, 250+ tests and continuous integration."))
-    R(f"<b>Avisa Aí</b>, {code('community-safety-tool')}", "2026")
+    R(f"<b>Avisa Aí</b>, {demo('community-safety-tool')}, {code('community-safety-tool')}", "2026")
     P("Laravel 12, Inertia, Vue 3, PostgreSQL", meta)
     B(t("App de ocorrências para condomínios, com publicação anônima garantida no servidor e permissões por comunidade.", "Incident reporting app for condos, with anonymity enforced on the server and per-community permissions."))
 

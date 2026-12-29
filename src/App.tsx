@@ -79,6 +79,16 @@ function Story({ project: x }: { project: Project }) {
   );
 }
 
+/** Link direto (/#radar): a página é montada depois da navegação, e o navegador não acha a âncora sozinho. */
+function useDirectLink() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    // Espera as fontes, que mudam a altura das seções acima do alvo.
+    document.fonts.ready.then(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant" }));
+  }, []);
+}
+
 /** Seção visível agora, para marcar no menu. */
 function useSection(ids: string[]) {
   const [now, setNow] = useState("");
@@ -151,6 +161,7 @@ function Mark() {
 }
 
 export function App() {
+  useDirectLink();
   const now = useSection(SECTION_IDS);
   return (
     <>
