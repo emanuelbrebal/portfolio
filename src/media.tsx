@@ -1,20 +1,38 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { t } from "./lang";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-interface VideoProps {
+interface Clip {
   src: string;
   poster: string;
-  label: string;
-  caption: string;
   kind: "phone" | "browser";
   w: number;
   h: number;
 }
 
+interface VideoProps extends Clip {
+  label: string;
+  caption: string;
+  /** Gravação do app no celular, usada em tela pequena: a larga ficaria ilegível. */
+  small?: Clip;
+}
+
+const narrow = "(max-width: 639px)";
+const useNarrow = () =>
+  useSyncExternalStore(
+    (change) => {
+      const m = window.matchMedia(narrow);
+      m.addEventListener("change", change);
+      return () => m.removeEventListener("change", change);
+    },
+    () => window.matchMedia(narrow).matches,
+  );
+
 /** Toca em loop só enquanto está na tela. Quem pausa manda: rolar não religa o vídeo. */
-export function Video({ src, poster, label, caption, kind, w, h }: VideoProps) {
+export function Video({ label, caption, small, ...large }: VideoProps) {
+  const isNarrow = useNarrow();
+  const { src, poster, kind, w, h } = isNarrow && small ? small : large;
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -31,7 +49,7 @@ export function Video({ src, poster, label, caption, kind, w, h }: VideoProps) {
     );
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [src]);
 
   const toggle = () => {
     const v = ref.current;
@@ -44,7 +62,7 @@ export function Video({ src, poster, label, caption, kind, w, h }: VideoProps) {
   return (
     <figure className={`shot shot-${kind}`}>
       <div className="shot-frame" style={{ aspectRatio: `${w} / ${h}` }}>
-        <video ref={ref} src={src} poster={poster} width={w} height={h} muted loop playsInline preload="none" aria-label={`${t("Gravação", "Recording")}: ${label}`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <video key={src} ref={ref} src={src} poster={poster} width={w} height={h} muted loop playsInline preload="none" aria-label={`${t("Gravação", "Recording")}: ${label}`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       </div>
       <figcaption>
         <button type="button" className="shot-toggle" onClick={toggle}>
@@ -53,16 +71,6 @@ export function Video({ src, poster, label, caption, kind, w, h }: VideoProps) {
         </button>
         <span>{caption}</span>
       </figcaption>
-    </figure>
-  );
-}
-
-export function Shot({ small, large, alt }: { small: string; large: string; alt: string }) {
-  return (
-    <figure className="shot shot-browser">
-      <div className="shot-frame">
-        <img src={large} srcSet={`${small} 760w, ${large} 1366w`} sizes="(min-width: 960px) 620px, 92vw" width={1366} height={900} alt={alt} loading="lazy" decoding="async" />
-      </div>
     </figure>
   );
 }
