@@ -142,8 +142,8 @@ const AI = [
 ];
 
 const TECH = [
-  { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React\u00a0Native, NestJS, Vue\u00a03, Inertia, PostgreSQL, Prisma, Tailwind, Pest, Docker, GitHub\u00a0Actions" },
-  { k: t("Também conheço", "Also familiar with"), v: "Python, MySQL, Redis, Figma" },
+  { k: t("Uso nos projetos", "In my projects"), v: "PHP, Laravel, TypeScript, React, React\u00a0Native, NestJS, Vue\u00a03, Inertia, PostgreSQL, Redis, Prisma, Tailwind, Pest, Docker, GitHub\u00a0Actions" },
+  { k: t("Também conheço", "Also familiar with"), v: "Python, MySQL, Figma" },
   { k: t("Estudando", "Learning"), v: "Java" },
   { k: t("Idiomas", "Languages"), v: t("Português nativo, inglês B2 certificado", "Native Portuguese, certified B2 English") },
 ];
