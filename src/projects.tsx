@@ -85,9 +85,9 @@ export const FEATURED: Project[] = [
     about: t("Reúne inscrição e prova de concursos de TI num calendário, com web scraping e IA.", "In Brazil, most government jobs are filled through competitive exams. This app gathers IT exam dates into one calendar, using web scraping and AI."),
     before: t("Cada fonte pode informar uma data diferente para a mesma prova.", "Each source may report a different date for the same exam."),
     solution: t("Fonte oficial vale mais que site agregador, e cada dado guarda de onde veio. Se uma fonte cai, a busca continua.", "Official sources outrank aggregators, and every field records where it came from. If one source fails, the run continues."),
-    result: t("Mais de 250 testes e integração contínua.", "250+ tests and continuous integration."),
-    tags: ["web scraping", t("prioridade de fontes", "source ranking"), t("tolerância a falhas", "fault tolerance")],
-    stack: "Laravel 13, Inertia, React 19, PostgreSQL",
+    result: t("Simulação com 40 páginas: a busca caiu de 50 s para 22 s, sem sobrecarregar o site. Mais de 330 testes.", "Simulated run with 40 pages: search time dropped from 50 s to 22 s without overloading the site. 330+ tests."),
+    tags: ["web scraping", t("prioridade de fontes", "source ranking"), t("fila e limite de acessos", "queues and rate limiting")],
+    stack: "Laravel 13, Inertia, React 19, PostgreSQL, Redis",
     // Repositório privado. Quando for público: repo: gh("monthly-radar")
     demo: "https://monthly-radar-demo.onrender.com",
     proof: <SourceRule />,

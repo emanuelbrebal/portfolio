@@ -73,8 +73,8 @@ def build(out, title, en):
     P("Laravel 12, Inertia, React 19, TypeScript, PostgreSQL", meta)
     B(t("App de rifas que impede vender o mesmo número duas vezes, com bloqueio de linhas no PostgreSQL e teste de concorrência com processos paralelos.", "Raffle app that prevents selling the same number twice, using PostgreSQL row locks and a concurrency test with parallel processes."))
     R(f"<b>Radar Mensal</b>, {demo('monthly-radar-demo')}", "2026")
-    P("Laravel 13, Inertia, React 19, Tailwind 4, PostgreSQL", meta)
-    B(t("Calendário de editais e inscrições de concursos de TI: web scraping em fila, prioridade para a fonte oficial, mais de 250 testes e integração contínua.", "Calendar of government IT job exams and deadlines: queued web scraping, priority for official sources, 250+ tests and continuous integration."))
+    P("Laravel 13, Inertia, React 19, Tailwind 4, PostgreSQL, Redis", meta)
+    B(t("Calendário de concursos de TI: web scraping em fila, com trava contra buscas duplicadas e limite de acessos por site (Redis), prioridade para a fonte oficial e mais de 330 testes.", "Calendar of government IT job exams: queued web scraping with a lock against duplicate runs and per-site rate limiting (Redis), priority for official sources and 330+ tests."))
     R(f"<b>Avisa Aí</b>, {demo('community-safety-tool')}, {code('community-safety-tool')}", "2026")
     P("Laravel 12, Inertia, Vue 3, PostgreSQL", meta)
     B(t("App de ocorrências para condomínios, com publicação anônima garantida no servidor e permissões por comunidade.", "Incident reporting app for condos, with anonymity enforced on the server and per-community permissions."))
@@ -87,7 +87,7 @@ def build(out, title, en):
     H(t("Tecnologias", "Skills"))
     for k, v in (
         (t("Linguagens", "Languages"), t("PHP, TypeScript, JavaScript, SQL, Python. Java em estudo.", "PHP, TypeScript, JavaScript, SQL, Python. Learning Java.")),
-        (t("Back-end e dados", "Back end and data"), t("Laravel, NestJS, Prisma, APIs REST, PostgreSQL, MySQL, Redis.", "Laravel, NestJS, Prisma, REST APIs, PostgreSQL, MySQL, Redis.")),
+        (t("Back-end e dados", "Back end and data"), t("Laravel, NestJS, Prisma, APIs REST, PostgreSQL, Redis, MySQL (básico).", "Laravel, NestJS, Prisma, REST APIs, PostgreSQL, Redis, MySQL (basic).")),
         (t("Front-end", "Front end"), "React, React Native, Vue.js, Inertia, Tailwind CSS."),
         (t("IA", "AI"), t("Spec-driven development, PRD, criação de skills e orquestração de agentes no Claude Code, MCP, guardrails, tool use, saída estruturada.", "Spec-driven development, PRDs, custom skills and agent orchestration in Claude Code, MCP, guardrails, tool use, structured output.")),
         (t("Práticas", "Practices"), t("Pest, GitHub Actions, Docker, Git, Linux, Scrum, Kanban, Figma.", "Pest, GitHub Actions, Docker, Git, Linux, Scrum, Kanban, Figma.")),
